@@ -1,4 +1,4 @@
-const queries = require('/queries')
+const queries = require('./queries.js')
 
 module.exports = app => {
     const {existsOrError} = app.api.validation //destructuring
@@ -50,6 +50,7 @@ module.exports = app => {
     }
 
     const limit = 10 // usado para paginação
+    
     const get = async (req, res) => {
         const page = req.query.page || 1
 

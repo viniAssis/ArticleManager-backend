@@ -11,6 +11,7 @@ app.mongoose = mongoose
 consign()
     .include('./config/passport.js')
     .then('./config/middlewares.js')
+    .then('./config/swagger.js')
     .then('./api/validation.js')
     .then('./api')
     .then('./config/routes.js')

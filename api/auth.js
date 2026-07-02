@@ -1,8 +1,9 @@
 const { authSecret } = require('../.env')
 const jwt = require('jwt-simple')
-const bcrypt = require('bbcrypt-nodejs')
+const bcrypt = require('bcrypt-nodejs')
 
 module.exports = app => {
+    
     const signin = async (req, res) => {
         if(!req.body.email || !req.body.password){
             return res.status(400).send('Informe usuário e senha!')
@@ -41,14 +42,14 @@ module.exports = app => {
             if(userData){
                 const token = jwt.decode(userData.token, authSecret)
                 if(new Date(token.exp * 1000) > new Date()){
-                    return res.send(true)
+                    return res.status(200).send(true)
                 }
             }
         } catch(e){
             //problema com o token
         }
 
-        res.send(false)
+        res.status(401).send(false)
     }
 
     return {signin, validateToken}
